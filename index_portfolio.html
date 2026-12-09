@@ -1,0 +1,975 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jana K - Computer Science student and aspiring software developer">
+    <title>Jana K | Developer Portfolio</title>
+    <style>
+
+/* GENERAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #05070d;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #0f172a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #60a5fa;
+}
+
+/* HOME SECTION */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #080d1b, #05070d);
+    padding: 70px 0;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.welcome,
+.section-label {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #3b82f6;
+}
+
+.hero h2 {
+    font-size: 25px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.hero-text > p:not(.welcome) {
+    color: #94a3b8;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    background: #3b82f6;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #3b82f6;
+    border: 1px solid #3b82f6;
+}
+
+/* PROFILE INITIALS */
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-circle {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #172554, #0f172a);
+    border: 1px solid #2563eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 40px rgba(37,99,235,0.18);
+}
+
+.profile-circle span {
+    font-size: 85px;
+    font-weight: bold;
+    color: #93c5fd;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 85px 0;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 40px;
+    color: #e2e8f0;
+}
+
+/* ABOUT */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.about-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #263449;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.about-card h3 {
+    color: #3b82f6;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.about-card p {
+    color: #a3b1c6;
+    margin-bottom: 12px;
+}
+
+.personal-info {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #263449;
+}
+
+.personal-info p {
+    margin-bottom: 8px;
+}
+
+/* SKILLS */
+
+.skills-section,
+.education-section {
+    background: #090f1e;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-bottom: 4px solid #3b82f6;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.skill-card h3 {
+    color: #93c5fd;
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.skill-card p {
+    color: #a3b1c6;
+    padding: 5px 0;
+    border-bottom: 1px solid #263449;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid #263449;
+    border-radius: 10px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.project-number {
+    color: #60a5fa;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.project-card h3 {
+    color: #dbeafe;
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+.project-card p {
+    color: #a3b1c6;
+    margin-bottom: 20px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background: #172554;
+    color: #bfdbfe;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* EDUCATION */
+
+.education-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+.education-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-left: 5px solid #60a5fa;
+    border-radius: 7px;
+}
+
+.year {
+    color: #60a5fa;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.education-card h3 {
+    margin: 8px 0;
+    color: #dbeafe;
+}
+
+.education-card p {
+    color: #a3b1c6;
+}
+
+/* CERTIFICATIONS */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.cert-card {
+    padding: 23px;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    background: white;
+}
+
+.cert-card h3 {
+    color: #93c5fd;
+    margin-bottom: 7px;
+}
+
+.cert-card p {
+    color: #a3b1c6;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #090f1e;
+}
+
+.contact-description {
+    color: #a3b1c6;
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+.contact-card {
+    background: #10264d;
+    padding: 35px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-card h3 {
+    color: #bfdbfe;
+    margin-bottom: 8px;
+}
+
+.contact-card a {
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+    color: #bfdbfe;
+}
+
+/* FOOTER */
+
+footer {
+    background: #030712;
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+footer a {
+    display: inline-block;
+    color: #93c5fd;
+    margin-top: 8px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .hero-text > p:not(.welcome) {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .profile-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .profile-circle span {
+        font-size: 65px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 30px;
+        margin-bottom: 28px;
+    }
+
+    .about-content,
+    .projects-grid,
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 17px;
+    }
+
+    .skill-card h3 {
+        font-size: 16px;
+    }
+
+    .skill-card p {
+        font-size: 13px;
+    }
+
+    .project-card {
+        padding: 22px;
+    }
+
+    .project-card h3 {
+        font-size: 19px;
+    }
+
+    .contact-card {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 22px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+}
+
+
+/* FINAL BLACK AND BLUE THEME */
+body { background: #05070d; color: #e5e7eb; }
+header { background: #080d18; box-shadow: 0 2px 16px rgba(0,0,0,.45); }
+.hero { background: radial-gradient(circle at 15% 20%, #101d3d, transparent 42%), linear-gradient(120deg, #05070d, #080d18); }
+.skills-section, .education-section, .contact-section { background: #080d18; }
+.about-card, .skill-card, .project-card, .education-card, .cert-card { background: #101827; border-color: #263449; }
+.section-title, .about-card h3, .skill-card h3, .project-card h3, .education-card h3, .cert-card h3 { color: #dbeafe; }
+.logo span, .welcome, .section-label, .project-number, .year { color: #60a5fa; }
+.btn { background: #2563eb; color: #fff; }
+.btn:hover { background: #1d4ed8; }
+.btn-outline { color: #60a5fa; border-color: #60a5fa; background: transparent; }
+.tags span { background: #172554; color: #bfdbfe; }
+.contact-card { background: #10264d; }
+footer { background: #02040a; color: #e5e7eb; }
+footer a, .contact-card a:hover { color: #93c5fd; }
+.profile-circle { width: 270px; height: 270px; border-radius: 50%; background: linear-gradient(145deg, #1d4ed8, #0f172a); border: 2px solid #3b82f6; }
+@media (max-width: 600px) { .profile-circle { width: 210px; height: 210px; } }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar container">
+            <a href="#home" class="logo">PORTFOLIO<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <p class="welcome">HELLO, WELCOME TO MY PORTFOLIO</p>
+
+                <h1>Hi, I'm <span>Jana K</span></h1>
+
+                <h2>Aspiring Software Developer</h2>
+
+                <p>
+                    I'm a Computer Science and Engineering student
+                    passionate about programming, web development,
+                    and creating real-world technology solutions.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">View My Projects</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <div class="profile-circle">
+                    <span>JK</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="container">
+
+            <p class="section-label">GET TO KNOW ME</p>
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-content">
+
+                <div class="about-card">
+                    <h3>Who Am I?</h3>
+
+                    <p>
+                        My name is Jana K. I am pursuing B.E.
+                        Computer Science and Engineering at
+                        Kongu Engineering College, Perundurai.
+                    </p>
+
+                    <p>
+                        I am interested in Web Development,
+                        Java Programming, Full Stack Development,
+                        Artificial Intelligence, and Game Design.
+                    </p>
+
+                    <p>
+                        I enjoy learning new technologies,
+                        solving problems, and developing
+                        practical software applications.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>My Career Goal</h3>
+
+                    <p>
+                        My goal is to become a good software
+                        developer and work in a reputed
+                        software development company.
+                    </p>
+
+                    <p>
+                        I continuously improve my technical
+                        knowledge through programming practice,
+                        projects, and certifications.
+                    </p>
+
+                    <div class="personal-info">
+                        <p><strong>Name:</strong> Jana K</p>
+                        <p><strong>Course:</strong> B.E. CSE</p>
+                        <p><strong>College:</strong> Kongu Engineering College</p>
+                        <p><strong>Location:</strong> Namakkal, Tamil Nadu</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+
+            <p class="section-label">MY TECHNICAL KNOWLEDGE</p>
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <h3>Programming</h3>
+                    <p>Java</p>
+                    <p>Python</p>
+                    <p>C Programming</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Web Development</h3>
+                    <p>HTML</p>
+                    <p>CSS</p>
+                    <p>JavaScript</p>
+                    <p>React Fundamentals</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Database</h3>
+                    <p>MySQL</p>
+                    <p>Database Management</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>AI & Machine Learning</h3>
+                    <p>Machine Learning</p>
+                    <p>Deep Learning</p>
+                    <p>Natural Language Processing</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+        <div class="container">
+
+            <p class="section-label">MY WORK</p>
+            <h2 class="section-title">My Projects</h2>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <span class="project-number">01</span>
+                    <h3>ReBook - Old Book Reselling App</h3>
+
+                    <p>
+                        A Java-based application that allows
+                        users to buy, sell, search, and manage
+                        second-hand books.
+                    </p>
+
+                    <div class="tags">
+                        <span>Java</span>
+                        <span>MySQL</span>
+                        <span>Java Swing</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-number">02</span>
+                    <h3>Automated Wastewater pH Control</h3>
+
+                    <p>
+                        An IoT and machine learning project
+                        that monitors wastewater pH levels
+                        and provides dosing recommendations.
+                    </p>
+
+                    <div class="tags">
+                        <span>ESP32</span>
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>Random Forest</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-number">03</span>
+                    <h3>SocialShield - Fake News Detection</h3>
+
+                    <p>
+                        A machine learning project designed
+                        to identify potentially fake news
+                        and misleading social media content.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Machine Learning</span>
+                        <span>NLP</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-number">04</span>
+                    <h3>Expense Tracker</h3>
+
+                    <p>
+                        A Java application for recording,
+                        organizing, and tracking daily
+                        expenses.
+                    </p>
+
+                    <div class="tags">
+                        <span>Java</span>
+                        <span>OOP</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-number">05</span>
+                    <h3>Induction Motor Fault Detection</h3>
+
+                    <p>
+                        An academic project focused on
+                        identifying induction motor faults
+                        for predictive maintenance.
+                    </p>
+
+                    <div class="tags">
+                        <span>Fault Detection</span>
+                        <span>Predictive Maintenance</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section education-section">
+        <div class="container">
+
+            <p class="section-label">MY ACADEMIC JOURNEY</p>
+            <h2 class="section-title">Education</h2>
+
+            <div class="education-list">
+
+                <div class="education-card">
+                    <span class="year">Current</span>
+                    <h3>B.E. Computer Science and Engineering</h3>
+                    <p>Kongu Engineering College, Perundurai</p>
+                </div>
+
+                <div class="education-card">
+                    <span class="year">2024</span>
+                    <h3>Higher Secondary Certificate (HSC)</h3>
+                    <p>The Modern Academy Hr. Sec. School, Namakkal</p>
+                </div>
+
+                <div class="education-card">
+                    <span class="year">2020</span>
+                    <h3>Secondary School Leaving Certificate (SSLC)</h3>
+                    <p>Government High School, Keerambur</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section">
+        <div class="container">
+
+            <p class="section-label">MY ACHIEVEMENTS</p>
+            <h2 class="section-title">Certifications & Workshops</h2>
+
+            <div class="cert-grid">
+
+                <div class="cert-card">
+                    <h3>Web Development</h3>
+                    <p>NPTEL Certification</p>
+                </div>
+
+                <div class="cert-card">
+                    <h3>Artificial Intelligence</h3>
+                    <p>IBM Certification</p>
+                </div>
+
+                <div class="cert-card">
+                    <h3>Flutter App Development</h3>
+                    <p>App Development Training</p>
+                </div>
+
+                <div class="cert-card">
+                    <h3>Machine Learning & Deep Learning</h3>
+                    <p>Using Python</p>
+                </div>
+
+                <div class="cert-card">
+                    <h3>AI Fundamentals to RAG</h3>
+                    <p>Workshop Participation</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+
+            <p class="section-label">GET IN TOUCH</p>
+            <h2 class="section-title">Contact Me</h2>
+
+            <p class="contact-description">
+                I'm always interested in learning,
+                collaborating, and exploring new opportunities.
+            </p>
+
+            <div class="contact-card">
+
+                <div>
+                    <h3>Email</h3>
+                    <a href="mailto:YOUR_EMAIL@example.com">
+                        Add your email address
+                    </a>
+                </div>
+
+                <div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Add your LinkedIn profile
+                    </a>
+                </div>
+
+                <div>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Add your GitHub profile
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Jana K. All Rights Reserved.</p>
+            <p>Designed using HTML & CSS.</p>
+            <a href="#home">Back to Top ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>
